@@ -1,0 +1,27 @@
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Ambiente virtual Python
+venv/
+.venv/
+env/
+
+# Cache e arquivos Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Configurações locais
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
