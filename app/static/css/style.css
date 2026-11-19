@@ -16,16 +16,21 @@ header {
     
 }
 body {
-    background-color: #616161;
+    background-color: #3a3a3a;
 }
 
 #informacoes{
     
     min-height: 300px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
     gap: 15px;
     padding: 15px 0;
+    grid-template-columns: 1fr 1fr 1.2fr 2.1fr;
+    grid-template-rows: 1fr 2fr;
+    grid-template-areas:
+        "salario plantao recorrentes despesas"
+        "limite limite recorrentes despesas";
+    height: 300px;
 
 }
 .card{
@@ -34,6 +39,38 @@ body {
     padding: 10px;
     color: white;
 }
-.card-wide{
-    grid-column: 1 / span 2;
+
+.plantao{
+    grid-area: plantao;
+}
+.despesas{
+    grid-area: despesas;
+}
+.recorrentes{
+    grid-area: recorrentes;
+}
+.limite{
+    grid-area: limite;
+}
+#graficos{
+    min-height: 300px;
+    display: grid;
+    gap: 15px;
+    padding: 15px 0;
+    grid-template-columns: 1fr 1fr 1fr;
+     grid-template-areas:
+        "mensal anual despesas_grafico";
+   
+    height: 300px;
+}
+
+
+.mensal{
+    grid-area: mensal;
+}
+.anual{
+    grid-area: anual;
+}
+.despesas_grafico{
+    grid-area: despesas_grafico;
 }
