@@ -9,14 +9,15 @@
     height: 20px;
 }
 header {
-    background-color: #8d8989;
+    background-color: #dbe89c;
     border-radius: 10px;
     height: 100px;
     display: flex;
     
 }
 body {
-    background-color: #3a3a3a;
+    background-color: #62b67f
+    ;
 }
 
 #informacoes{
@@ -34,7 +35,7 @@ body {
 
 }
 .card{
-    background-color: #8a8a8a;
+    background-color: #dbe89c;
     border-radius: 10px;
     padding: 10px;
     color: white;
@@ -73,4 +74,33 @@ body {
 }
 .despesas_grafico{
     grid-area: despesas_grafico;
+}
+.botao_card{
+    padding: 5px 5px;
+    background-color: #fbff00;
+    border: none;
+    border: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.titulo_card{
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'nunito';
+}
+.informacoes_card{
+    font-size: 28px;
+    font-weight: 700;
+}
+.campo_adicao{
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #000000;
+    box-sizing: border-box;
+    background-color: transparent;
+}
+.form_adicao{
+    display: flex;
+    gap: 2px;
 }
