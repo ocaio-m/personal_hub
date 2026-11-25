@@ -6,6 +6,9 @@
     <title>Meu Personal Hub</title>
     <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
@@ -29,10 +32,32 @@
                  
             </div>
             <div class="card plantao">
-                Plantões
+                <h2 class="titulo_card">Plantões</h2>
+                <p class="informacoes_card">R$XXXX,XX</p>
+                <form class="form_adicao">
+                    <input 
+                        type="number"
+                        class="campo_adicao"
+                        placeholder="Digite um Valor" 
+                    >
+                    <button type="submit" class="botao_card">
+                        Adicionar
+                    </button>
+                </form>
             </div>
             <div class="card limite">
-                Limite de cartões
+                <h2 class="titulo_card">Limite Cartões</h2>
+                <p class="subtitulo_limite"> Limite total disponivel: R$50,00</p>
+                <div class="barra_progresso">
+                    <div class="barra_preenchida"></div>
+                </div>
+            <div class="limite_nubank">
+                <p class="subtitulo_limite">Nubank</p>
+                <div class="barra_progresso">
+                    <div class="barra_preenchida_nubank"></div>
+                </div>
+            </div>
+                
             </div>
             <div class="card recorrentes">
                 Contas recorrentes
