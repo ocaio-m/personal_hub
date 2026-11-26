@@ -22,18 +22,17 @@ body {
 
 #informacoes{
     
-    min-height: 300px;
+    
     display: grid;
     gap: 15px;
     padding: 15px 0;
     grid-template-columns: 1fr 1fr 1.2fr 2.1fr;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
         "salario plantao recorrentes despesas"
         "limite limite recorrentes despesas";
-    height: 300px;
-    align-items: start;
-    align-content: start;
+    height: 400px;
+    
 
 }
 .card{
@@ -57,6 +56,7 @@ body {
 }
 .limite{
     grid-area: limite;
+    min-height: 0;
 }
 #graficos{
     min-height: 300px;
@@ -131,4 +131,64 @@ body {
     height: 100%;
     background-color: #ae00ff;
     border-radius: 20px;
+}
+.lista_cartoes{
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.subtitulo_limite{
+    font-size: 14px;
+    margin: 0;
+}
+.limite_cartao{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.barra_preenchida_mp{
+    width: 50%;
+    height: 100%;
+    background-color: #fffb00;
+    border-radius: 20px;
+}
+.barra_preenchida_bradesco{
+    width: 50%;
+    height: 100%;
+    background-color: #ff0000;
+    border-radius: 20px;
+}
+.barra_preenchida_santander{
+    width: 50%;
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 20px;
+}
+.icone_banco{
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+.info_cartao{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column; 
+    gap: 4px;
+}
+.linha_cartao{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+.valor_limite{
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
 }

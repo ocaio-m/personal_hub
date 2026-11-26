@@ -47,23 +47,74 @@
             </div>
             <div class="card limite">
                 <h2 class="titulo_card">Limite Cartões</h2>
-                <p class="subtitulo_limite"> Limite total disponivel: R$50,00</p>
+                <p class="subtitulo_limite"> Limite total disponivel: <strong class="valor_limite_total">R$50,00</strong></p>
                 <div class="barra_progresso">
                     <div class="barra_preenchida"></div>
                 </div>
-            <div class="limite_nubank">
-                <p class="subtitulo_limite">Nubank</p>
-                <div class="barra_progresso">
-                    <div class="barra_preenchida_nubank"></div>
+                <div class="lista_cartoes">
+                    <div class="limite_cartao">
+                        <img class="icone_banco" src="{{url_for('static', filename='img/nubank.png')}}" alt="icone do banco nubank">
+                        <div class="info_cartao">
+                            <div class="linha_cartao">
+                            <p class="subtitulo_limite">Nubank</p>
+                            <p class="valor_limite">R$ 20,00</p>
+                            </div>
+                        <div class="barra_progresso">
+                        <div class="barra_preenchida_nubank"></div>
+                        </div>
+                        </div>
+                    </div>
+                <div class="limite_cartao">
+                    
+                    <img class="icone_banco" src="{{url_for('static', filename='img/bradesco.png')}}" alt="icone do banco bradesco">
+                    <div class="info_cartao">
+                        <div class="linha_cartao">
+                         <p class="subtitulo_limite">Bradesco</p>
+                         <p class="valor_limite">R$ 20,00</p>
+                        </div>
+                       
+                    <div class="barra_progresso">
+                        <div class="barra_preenchida_bradesco"></div>
+                    </div>
+                    </div>
+                    </div>
+
+                <div class="limite_cartao">
+                    <img class="icone_banco" src="{{url_for('static', filename='img/mp.png')}}" alt="icone do banco mercado pago">
+                    <div class="info_cartao">
+                        <div class="linha_cartao">
+                         <p class="subtitulo_limite">Mercado Pago</p>
+                         <p class="valor_limite">R$ 20,00</p>
+                        </div>
+                    
+                    <div class="barra_progresso">
+                    <div class="barra_preenchida_mp"></div>
+                    </div>
+                    </div>
                 </div>
-            </div>
-                
-            </div>
+
+                <div class="limite_cartao">
+                    <img class="icone_banco" src="{{url_for('static', filename='img/santander.png')}}" alt="icone do banco santander">
+                    <div class="info_cartao">
+                        <div class="linha_cartao">
+                         <p class="subtitulo_limite">Santander</p>
+                         <p class="valor_limite">R$ 20,00</p>
+                        </div>
+                    
+                    <div class="barra_progresso">
+                    <div class="barra_preenchida_santander"></div>
+                    </div>
+                    </div>
+                </div>
+
+                </div>
+            </div>    
+    
             <div class="card recorrentes">
-                Contas recorrentes
+                <h2 class="titulo_card">Contas recorrentes</h2>
             </div>
             <div class="card despesas ">
-                Despesas
+                <h2 class="titulo_card">Despesas</h2>
             </div>
         </section>
 
