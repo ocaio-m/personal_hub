@@ -1,0 +1,3 @@
+Observações projeto
+
+- Fazer com que os ícones de banco atualizem  sozinho conforme adicionado
