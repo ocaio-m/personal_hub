@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <script src="{{url_for('static', filename='js/script.js')}}" defer></script>
 </head>
 <body>
     <header>
@@ -112,6 +113,35 @@
     
             <div class="card recorrentes">
                 <h2 class="titulo_card">Contas recorrentes</h2>
+                <ul class="lista_contas" id="lista-contas">
+                    <li class="conta">
+                        <label class="conta_label">
+                            <input type="checkbox" class="conta_check">
+                            <span class="conta_nome">Pagamento de Cartão</span>
+                        </label>
+                        <span class="conta_valor">R$1200,00</span>
+                    </li>
+                </ul>
+
+                <form class="form_conta" id="form-conta">
+                    <input
+                        type="text"
+                        id="conta-nome"
+                        class="campo_adicao campo_nome"
+                        placeholder="Nome"
+                        required
+                    >
+                    <input
+                        type="number"
+                        id="conta-valor"
+                        class="campo_adicao"
+                        placeholder="R$"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                    <button type="submit" class="botao_card">+</button>
+                </form>
             </div>
             <div class="card despesas ">
                 <h2 class="titulo_card">Despesas</h2>
