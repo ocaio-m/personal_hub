@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="{{url_for('static', filename='js/script.js')}}" defer></script>
 </head>
 <body>
@@ -145,6 +146,21 @@
             </div>
             <div class="card despesas ">
                 <h2 class="titulo_card">Despesas</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Forma de pagamento</th>
+                            <th>Valor</th>
+                        </tr>
+                    <tbody>
+                        <tr>
+                            <td>Alimentação</td>
+                            <td>Cartão de Crédito</td>
+                            <td>R$ 200,00</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 

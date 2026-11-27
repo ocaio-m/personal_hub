@@ -137,6 +137,7 @@ body {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    scrollbar-color: #00cec8 #349fdd;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -220,6 +221,8 @@ body {
     height: 18px;
     cursor: pointer;
     flex-shrink: 0; /*a caixinha fica certo, ela nao expreme*/
+    appearance: none; /*tira o estilo padrao do checkbox*/
+    border: 2px solid #ffffff;
 }
 .conta_nome{
     font-size: 14px;
@@ -229,8 +232,15 @@ body {
     font-weight: 700;
     white-space: nowrap; /*impede de quebrar em duas linhas*/
 }
+
+.conta_check:checked::before {
+    content: "✓";
+    color: #09ff00;
+    font-size: 14px;
+    font-weight: bold;
+}
 .conta_check:checked + .conta_nome{
-    text-decoration: line-through; /*risca o testo*/
+    text-decoration: line-through; /*risca o texto*/
     opacity: 0.6;
 }
 .form_conta{

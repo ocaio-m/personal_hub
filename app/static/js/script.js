@@ -50,3 +50,5 @@ formConta.addEventListener("submit", function (evento) {
      formConta.reset();
      inputNome.focus();
     });
+
+    lucide.createIcons();
