@@ -146,21 +146,47 @@
             </div>
             <div class="card despesas ">
                 <h2 class="titulo_card">Despesas</h2>
-                <table>
+                <div class="container_tabela_despesas">
+                <table class="tabela_despesas">
                     <thead>
                         <tr>
+                            <th>Nome</th>
                             <th>Categoria</th>
                             <th>Forma de pagamento</th>
                             <th>Valor</th>
                         </tr>
-                    <tbody>
-                        <tr>
-                            <td>Alimentação</td>
-                            <td>Cartão de Crédito</td>
-                            <td>R$ 200,00</td>
-                        </tr>
+                    </thead>
+                    <tbody id="lista_despesas">
+                        
                     </tbody>
                 </table>
+                </div>
+                <form class="form_despesa" id="form-despesa">
+                        <input type="text" id="nome-despesa" class="campo_adicao" placeholder = "Nome da despesa" required>
+                        <input type="number" id="despesa-valor" class="campo_adicao" placeholder="Valor (R$)" step="0.01" min="0" required>
+                        <select id="despesa-categoria" class="campo_adicao" required>
+                            <option value="" disabled selected>Categoria</option>
+                            <option value="Alimentacao">Alimentação</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Moradia">Moradia</option>
+                            <option value="Saude">Saúde</option>
+                            <option value="Lazer">Lazer</option>
+                            <option value="Educação">Educação</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                        <select id="despesa-forma-pagamento" class="campo_adicao" required>
+                            <option value="" disabled selected>Forma de pagamento</option>
+                            <optgroup label="Cartões">
+                                <option value="Nubank">Nubank</option>
+                                <option value="Bradesco">Bradesco</option>
+                                <option value="Mercado Pago">Mercado Pago</option>
+                                <option value="Santander">Santander</option>
+                            </optgroup>
+                            <option value="pix">Pix</option>
+                        </select>
+                    <button type="submit" class="botao_card">+</button>
+                </form>
+            
             </div>
         </section>
 

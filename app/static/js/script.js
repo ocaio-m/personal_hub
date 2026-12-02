@@ -2,6 +2,12 @@ const formConta =  document.getElementById("form-conta");
 const listaContas = document.getElementById("lista-contas");
 const inputNome = document.getElementById("conta-nome");
 const inputValor = document.getElementById ("conta-valor");
+const formDespesa = document.getElementById("form-despesa");
+const listaDespesas = document.getElementById("lista_despesas");
+const inputDespesaValor = document.getElementById("despesa-valor");
+const inputDespesaCategoria = document.getElementById("despesa-categoria");
+const inputDespesaPagamento = document.getElementById("despesa-forma-pagamento");
+const inputDespesaNome = document.getElementById("nome-despesa");
 /*puxa todos os IDs que inclui no html*/
 
 function formatarMoeda(valor) {
@@ -37,6 +43,105 @@ function adicionarConta (nome, valor){
 
     listaContas.prepend(li);
 }
+const iconesCategoria = {
+    Alimentacao: {
+        icone: "utensils",
+        cor: "categoria-alimentacao"
+    },
+    Transporte: {
+        icone: "car-front",
+        cor: "categoria-transporte"
+    },
+    Moradia: {
+        icone: "house",
+        cor: "categoria-moradia"
+    },
+    Saude: {
+        icone: "heart-pulse",
+        cor: "categoria-saude"
+    },
+    Lazer: {
+        icone: "gamepad-2",
+        cor: "categoria-lazer"
+    },
+    Educação: {
+        icone: "graduation-cap",
+        cor: "categoria-educacao"
+    },
+    Outros: {
+        icone: "tag",
+        cor: "categoria-outros"
+    }
+};
+
+const iconesPagamento = {
+    Nubank: {
+        icone: "credit-card",
+        cor: "pagamento-nubank"
+    },
+    Bradesco: {
+        icone: "credit-card",
+        cor: "pagamento-bradesco"
+    },
+    "Mercado Pago": {
+        icone: "credit-card",
+        cor: "pagamento-mercado-pago"
+    },
+    Santander: {
+        icone: "credit-card",
+        cor: "pagamento-santander"
+    },
+    pix: {
+        icone: "qr-code",
+        cor: "pagamento-pix"
+    }
+};
+
+function adicionarDespesa(valor, _nome, _categoria, _pagamento) {
+    const linha = document.createElement("tr");
+
+    const colunaNome = document.createElement("td");
+    const colunaCategoria = document.createElement("td");
+
+    const dadosCategoria = iconesCategoria[_categoria];
+
+    const icone = document.createElement("i");
+    icone.setAttribute("data-lucide", dadosCategoria.icone);
+    icone.classList.add(dadosCategoria.cor);
+
+    const textoCategoria = document.createElement("span");
+    textoCategoria.textContent = _categoria;
+
+    colunaCategoria.append(icone, textoCategoria);
+
+    const colunaPagamento = document.createElement("td");
+    const dadosPagamento = iconesPagamento[_pagamento];
+
+    const iconePagamento = document.createElement("i");
+    iconePagamento.setAttribute("data-lucide", dadosPagamento.icone);
+    iconePagamento.classList.add(dadosPagamento.cor);
+
+    const textoPagamento = document.createElement("span");
+    textoPagamento.textContent = _pagamento;
+
+    colunaPagamento.append(iconePagamento, textoPagamento);
+
+    const colunaValor = document.createElement("td");
+
+
+
+
+    colunaNome.textContent = _nome;
+    colunaValor.textContent = formatarMoeda(valor);
+
+    linha.append(colunaNome, colunaCategoria, colunaPagamento, colunaValor);
+
+    listaDespesas.prepend(linha);
+
+    lucide.createIcons();
+}
+
+
 
 formConta.addEventListener("submit", function (evento) {
      evento.preventDefault();
@@ -50,5 +155,21 @@ formConta.addEventListener("submit", function (evento) {
      formConta.reset();
      inputNome.focus();
     });
+
+formDespesa.addEventListener("submit", function (evento) {
+     evento.preventDefault();
+     const valor = parseFloat(inputDespesaValor.value);
+     const nome = inputDespesaNome.value.trim();
+     const categoria = inputDespesaCategoria.value.trim();
+     const pagamento = inputDespesaPagamento.value.trim();
+
+     if (isNaN(valor)) {
+        return;
+     }
+     adicionarDespesa(valor, nome, categoria, pagamento);
+     formDespesa.reset();
+     inputDespesaValor.focus();
+    });
+
 
     lucide.createIcons();

@@ -48,9 +48,7 @@ body {
 .plantao{
     grid-area: plantao;
 }
-.despesas{
-    grid-area: despesas;
-}
+
 .recorrentes{
     grid-area: recorrentes;
     min-height: 0;
@@ -85,7 +83,7 @@ body {
     padding: 5px 5px;
     background-color: #00cec8;
     border: none;
-    border: 8px;
+    border-radius: 8px;
     cursor: pointer;
     font-weight: 700;
 }
@@ -201,6 +199,7 @@ body {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    scrollbar-color: #00cec8 #349fdd;
 }
 .conta{
     display: flex;
@@ -256,4 +255,125 @@ body {
 
 .form_conta .campo_nome{
     flex: 2;
+}
+
+.tabela_despesas {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: inherit;
+    color: white;
+    font-size: 14px;
+    
+}
+
+.tabela_despesas th,
+.tabela_despesas td {
+    padding: 8px;
+    text-align: left;
+}
+.tabela_despesas th:last-child,
+.tabela_despesas td:last-child {
+    text-align: right;
+}
+.tabela_despesas thead {
+    background-color: #414957;
+}
+.tabela_despesas tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.form_despesa {
+    display: flex;
+    gap: 6px;
+    padding-top: 8px;
+    flex-shrink: 0;
+}
+
+.form_despesa .campo_adicao {
+    flex: 1;
+    min-width: 0;
+}
+
+.form_despesa .botao_card {
+    flex-shrink: 0;
+}
+
+.container_tabela_despesas {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-color: #00cec8 #349fdd;
+}
+.despesas {
+    grid-area: despesas;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.form_despesa select {
+    background-color: #349fdd;
+    color: white;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+}
+.form_despesa select option {
+    background-color: #349fdd;
+    color: white;
+}
+.form_despesa select optgroup {
+    background-color: #349fdd;
+    color: white;
+    font-weight: bold;
+}
+.categoria-alimentacao {
+    color: #ff9f43;
+}
+
+.categoria-transporte {
+    color: #ff0000;
+}
+
+.categoria-moradia {
+    color: #a29bfe;
+}
+
+.categoria-saude {
+    color: #ff6b81;
+}
+
+.categoria-lazer {
+    color: #feca57;
+}
+
+.categoria-educacao {
+    color: #00cec8;
+}
+
+.categoria-outros {
+    color: #dfe6e9;
+}
+.tabela_despesas td svg {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+.tabela_despesas td {
+    vertical-align: middle;
+}
+.pagamento-nubank {
+    color: #ae00ff;
+}
+.pagamento-bradesco {
+    color: #ff0000;
+}
+.pagamento-mercado-pago {
+    color: #fffb00;
+}
+.pagamento-santander {
+    color: #ffffff;
+}
+.pagamento-pix {
+    color: #33ff00;
 }
