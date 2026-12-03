@@ -20,12 +20,14 @@
         <section id="informacoes">
             <div class="card salario">
                 <h2 class="titulo_card">Salário mensal</h2>
-                <p class="informacoes_card">R$XXXX,XX</p>
+                <p class="informacoes_card" id="salario_mensal">R$0,00</p>
                 <form class="form_adicao">
                     <input 
                         type="number"
                         class="campo_adicao"
-                        placeholder="Digite um Valor" 
+                        placeholder="Digite um Valor"
+                        id="valor-salario"
+                        step="0.01"
                     >
                     <button type="submit" class="botao_card">
                         Adicionar
@@ -35,12 +37,14 @@
             </div>
             <div class="card plantao">
                 <h2 class="titulo_card">Plantões</h2>
-                <p class="informacoes_card">R$XXXX,XX</p>
+                <p class="informacoes_card" id="plantao">R$0,00</p>
                 <form class="form_adicao">
                     <input 
                         type="number"
                         class="campo_adicao"
-                        placeholder="Digite um Valor" 
+                        placeholder="Digite um Valor"
+                        id="valor-plantao"
+                        step="0.01"
                     >
                     <button type="submit" class="botao_card">
                         Adicionar
