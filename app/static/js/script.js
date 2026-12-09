@@ -8,7 +8,48 @@ const inputDespesaValor = document.getElementById("despesa-valor");
 const inputDespesaCategoria = document.getElementById("despesa-categoria");
 const inputDespesaPagamento = document.getElementById("despesa-forma-pagamento");
 const inputDespesaNome = document.getElementById("nome-despesa");
+const formSalario = document.getElementById("form-salario");
+const formPlantao = document.getElementById("form-plantao");
+const inputSalario = document.getElementById("valor-salario");
+const inputPlantao = document.getElementById("valor-plantao");
+const displaySalario = document.getElementById("salario_mensal");
+const displayPlantao = document.getElementById("plantao");
+
 /*puxa todos os IDs que inclui no html*/
+
+let salarioBase = 0;
+let totalPlantao = 0;
+
+const cartoes = {
+    Nubank: {
+        limiteTotal: 950,
+        limiteUtilizado:700
+    },
+    Bradesco: {
+        limiteTotal: 450,
+        limiteUtilizado:450
+    },
+    "Mercado Pago": {
+        limiteTotal: 300,
+        limiteUtilizado:0
+    }
+};
+
+function adicionarSalario(valor) {
+    salarioBase += valor;
+    atualizarValores();
+}
+
+function adicionarPlantao(valor) {
+    totalPlantao += valor;
+    atualizarValores();
+}
+function atualizarValores() {
+    const salarioTotal = salarioBase + totalPlantao;
+
+    displaySalario.textContent = formatarMoeda(salarioTotal);
+    displayPlantao.textContent = formatarMoeda(totalPlantao);
+}
 
 function formatarMoeda(valor) {
     return valor.toLocaleString("pt-BR", {
@@ -170,6 +211,30 @@ formDespesa.addEventListener("submit", function (evento) {
      formDespesa.reset();
      inputDespesaValor.focus();
     });
+
+formSalario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    const valor = parseFloat(inputSalario.value);
+    
+
+    if (isNaN(valor) || valor < 0) {
+        return;
+    }
+    adicionarSalario(valor);
+    formSalario.reset();
+    inputSalario.focus();
+});
+formPlantao.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    const valor = parseFloat(inputPlantao.value);
+
+    if (isNaN(valor) || valor < 0) {
+        return;
+    }
+    adicionarPlantao(valor);
+    formPlantao.reset();
+    inputPlantao.focus();
+});
 
 
     lucide.createIcons();
